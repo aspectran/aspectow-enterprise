@@ -3,6 +3,17 @@
         "https://aspectran.com/dtd/aspectran-9.dtd">
 <aspectran>
 
+    <!--
+        Resolves AppMon (Application Performance & Access Monitoring) engine configuration.
+        Dynamically selects the APON configuration based on the active environment (dev/prod)
+        and embedded server runtime (Netty or Undertow):
+        - Netty (Default):
+          - Development: /config/console/appmon-config.apon
+          - Production:  /config/console/appmon-config-prod.apon
+        - Undertow (activated via 'undertow' profile):
+          - Development: /config/console/appmon-config-undertow.apon
+          - Production:  /config/console/appmon-config-undertow-prod.apon
+    -->
     <bean class="com.aspectran.aspectow.appmon.engine.config.AppMonConfigResolver">
         <properties profile="!prod">
             <item name="configLocation">/config/console/appmon-config.apon</item>

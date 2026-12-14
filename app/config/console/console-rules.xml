@@ -7,6 +7,10 @@
         Master environment properties for the Aspectow Console application.
     -->
     <environment>
+        <!-- Enables or disables "Remember Me" persistent authentication on the login screen -->
+        <property name="aspectow.console.auth.rememberMe.enabled" valueType="boolean">true</property>
+        <!-- Validity duration of persistent "Remember Me" authentication tokens (e.g., 30d, 7d, 86400s) -->
+        <property name="aspectow.console.auth.rememberMe.tokenValiditySeconds">30d</property>
         <!-- External base URL of the Aspectow Portal service (resolved from system property or environment variable) -->
         <property name="aspectow.console.portalUrl">%{system:aspectow.console.portalUrl:/../}</property>
     </environment>
